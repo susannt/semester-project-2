@@ -1,9 +1,4 @@
 import "./style.css";
+import { header } from "./js/components/header.js";
 
-// Testing Husky and lint-staged
-
-document.querySelector("#app").innerHTML = `
-  <h1 class="text-4xl font-bold text-green-600">
-    LOTIQUE
-  </h1>
-`;
+document.querySelector("#header").innerHTML = header();
