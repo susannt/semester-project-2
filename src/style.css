@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-charcoal: #292720;
+  --color-olive: #999c8d;
+  --color-taupe: #eaddcf;
+  --color-ivory: #fffcf6;
+
+  /* Fonts */
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+}
