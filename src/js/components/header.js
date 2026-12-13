@@ -38,7 +38,7 @@ export function header(isLoggedIn = false) {
         <!--Desktop header -->
         <div class="hidden md:flex items-center justify-between">
             <a href="/" aria-label="Lotique homepage">
-                <img src="/src/assets/Lotique_logo_full.png" alt="Lotique logo">
+                <img src="/src/assets/Lotique_logo_full.png" alt="Lotique logo" class="w-60">
             </a>
 
             <nav aria-label="Main navigation">
@@ -51,11 +51,6 @@ export function header(isLoggedIn = false) {
             <nav aria-label="Mobile navigation">
                 ${mobileNavigation}
             </nav>
-            <div class="flex items-center justify-between">
-                <a href="/" aria-label="Lotique homepage">
-                    <img src="/src/assets/Lotique_logo_full.png" alt="Lotique logo">
-                </a>
-            </div>
         </div>
     `;
 }
