@@ -16,10 +16,13 @@ export async function registerUser(name, email, password) {
   return response;
 }
 
-export async function loginUser(credentials) {
+export async function loginUser(email, password) {
   const response = await apiClient(LOGIN_ENDPOINT, {
     method: "POST",
-    body: JSON.stringify(credentials),
+    body: JSON.stringify({
+      email,
+      password,
+    }),
   });
 
   const { accessToken, ...profile } = response.data;
