@@ -13,57 +13,67 @@ export function header() {
 
   if (isLoggedIn) {
     navigation = `
-                <a href="/src/pages/create-listing.html">+ Create Listing</a>
-                <span>Credits $</span>
-                <a href="/src/pages/profile.html" aria-label="My profile">
-                    <i class="fa-regular fa-user"></i>
+                <a href="/src/pages/create-listing.html" class="inline-flex px-5 py-2.5 bg-olive items-center text-lg rounded-xl font-body text-ivory hover:bg-olive/50 shadow-md">
+                    + Create Listing
                 </a>
-                <button type=button id=logout aria-label="Log out">
-                    <i class="fa-solid fa-arrow-right-from-bracket">
-                </i></button>
+                <span class="text-lg font-body text-charcoal">
+                    Credits $
+                </span>
+                <div class="flex items-center gap-5 text-xl">
+                    <a href="/src/pages/profile.html" aria-label="My profile" class="text-xl font-body text-charcoal hover:text-olive">
+                        <i class="fa-regular fa-user"></i>
+                    </a>
+                    <button type=button id=logout aria-label="Log out" class="text-xl font-body text-charcoal hover:text-olive cursor-pointer">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
             `;
   } else {
     navigation = `
-                <a href="/src/pages/login.html">Log in</a>
-                <a href="/src/pages/register.html">Register</a>
+                <a href="/src/pages/login.html" class="text-lg font-body text-charcoal hover:text-olive">Log in</a>
+                <a href="/src/pages/register.html" class="text-lg font-body text-charcoal hover:text-olive">Register</a>
             `;
   }
 
   if (isLoggedIn) {
     mobileNavigation = `
-                <a href="/src/pages/create-listing.html" aria-label="Create listing">
+                <a href="/src/pages/create-listing.html" aria-label="Create listing" class="text-lg font-body text-charcoal hover:text-olive cursor-pointer">
                         <i class="fa-solid fa-plus"></i>
                 </a>
-                <span>Credits $</span>
-                <a href="/src/pages/profile.html" aria-label="My profile">
-                    <i class="fa-regular fa-user"></i>
-                </a>
-                <button type="button" id="logout-mobile" aria-label="Log out">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                </button>
+                <span class="text-sm font-body text-charcoal">
+                    Credits $
+                </span>
+                <div class="flex items-center gap-5">
+                    <a href="/src/pages/profile.html" aria-label="My profile" class="text-lg font-body text-charcoal hover:text-olive">
+                        <i class="fa-regular fa-user"></i>
+                    </a>
+                    <button type="button" id="logout-mobile" aria-label="Log out" class="text-lg font-body text-charcoal hover:text-olive cursor-pointer">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
             `;
   } else {
     mobileNavigation = `
-                    <a href="/src/pages/login.html">Log in</a>
-                    <a href="/src/pages/register.html">Register</a>
+                    <a href="/src/pages/login.html" class="hover:text-olive cursor-pointer">Log in</a>
+                    <a href="/src/pages/register.html" >Register</a>
             `;
   }
 
   const headerHTML = `
         <!--Desktop header -->
-        <div class="hidden md:flex items-center justify-between">
+        <div class="hidden md:flex items-center justify-between bg-taupe px-8 py-4">
             <a href="/" aria-label="Lotique homepage">
-                <img src="/src/assets/Lotique_logo_full.png" alt="Lotique logo" class="w-60">
+                <img src="/src/assets/Lotique_logo_full.png" alt="Lotique logo" class="w-46">
             </a>
-
-            <nav aria-label="Main navigation">
+            
+            <nav aria-label="Main navigation" class="flex items-center gap-12 pr-8">
                 ${navigation}
             </nav>
         </div>
 
         <!-- Mobile header -->
-        <div class="md:hidden">
-            <nav aria-label="Mobile navigation">
+        <div class="md:hidden bg-taupe px-6 py-3 gap-4">
+            <nav aria-label="Mobile navigation" class="flex items-center justify-end gap-5 text-charcoal">
                 ${mobileNavigation}
             </nav>
         </div>
