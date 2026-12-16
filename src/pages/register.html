@@ -24,26 +24,57 @@
   <body>
     <header id="header"></header>
 
-    <main>
-      <section>
-        <h1>Create account</h1>
-        <form id="register">
+    <main class="flex min-h-[70vh] items-center justify-center px-6 py-16">
+      <section class="bg-taupe w-full max-w-md rounded-lg px-8 py-10 shadow-sm">
+        <h1 class="font-heading text-charcoal mb-8 text-center text-3xl">
+          Create account
+        </h1>
+        <form id="register" class="space-y-5">
           <div>
-            <div>
-              <label for="name">Username</label>
-              <input type="text" id="name" name="name" required />
-            </div>
-            <div>
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-            <div>
-              <label for="password">Password</label>
-              <input type="password" id="password" name="password" required />
-            </div>
-            <div>
-              <button type="submit">Create account</button>
-            </div>
+            <label for="name" class="sr-only">Username</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Username"
+              class="font-body focus:ring-olive w-full rounded-lg bg-white px-4 py-3 text-sm focus:ring-1 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="email" class="sr-only">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Email"
+              required
+              class="font-body focus:ring-olive w-full rounded-lg bg-white px-4 py-3 text-sm focus:ring-1 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="password" class="sr-only">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Password"
+              required
+              class="font-body focus:ring-olive w-full rounded-lg bg-white px-4 py-3 text-sm focus:ring-1 focus:outline-none"
+            />
+          </div>
+          <div>
+            <button
+              type="submit"
+              class="bg-olive text-ivory font-body hover:bg-olive/50 mx-auto mt-8 block w-full max-w-[200px] cursor-pointer rounded-lg py-2 shadow-sm"
+            >
+              Create account
+            </button>
+            <p class="font-body text-charcoal/70 mt-6 text-center text-sm">
+              Or
+              <a href="login.html" class="hover:text-charcoal underline">
+                Log in here.
+              </a>
+            </p>
           </div>
         </form>
       </section>
