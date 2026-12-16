@@ -16,8 +16,8 @@ export function header() {
                 <a href="/src/pages/create-listing.html" class="inline-flex px-5 py-2.5 bg-olive items-center text-lg rounded-xl font-body text-ivory hover:bg-olive/50 shadow-md">
                     + Create Listing
                 </a>
-                <span class="text-lg font-body text-charcoal">
-                    Credits $
+                <span class="text-lg font-body text-charcoal">        
+                    Credits $ 
                 </span>
                 <div class="flex items-center gap-5 text-xl">
                     <a href="/src/pages/profile.html" aria-label="My profile" class="text-xl font-body text-charcoal hover:text-olive">

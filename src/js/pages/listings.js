@@ -9,3 +9,11 @@ export async function getListings() {
 
   return response.data;
 }
+
+export async function getListing(id) {
+  const response = await apiClient(
+    `${LISTINGS_ENDPOINT}/${id}?_seller=true&_bids=true`,
+  );
+
+  return response.data;
+}
