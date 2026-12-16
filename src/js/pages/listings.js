@@ -1,0 +1,11 @@
+import { apiClient } from "../../api/apiClient.js";
+
+const LISTINGS_ENDPOINT = "/auction/listings";
+
+export async function getListings() {
+  const response = await apiClient(
+    `${LISTINGS_ENDPOINT}?_active=true&_bids=true`,
+  );
+
+  return response.data;
+}
