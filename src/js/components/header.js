@@ -72,8 +72,8 @@ export function header() {
         </div>
 
         <!-- Mobile header -->
-        <div class="md:hidden bg-taupe px-6 py-3 gap-4">
-            <nav aria-label="Mobile navigation" class="flex items-center justify-end gap-5 text-charcoal">
+        <div class="md:hidden bg-taupe px-6 py-3">
+            <nav aria-label="Mobile navigation" class="flex items-center justify-between gap-5 text-charcoal w-full">
                 ${mobileNavigation}
             </nav>
         </div>

@@ -6,7 +6,7 @@ export function searchBar() {
             </a>
             <form class="col-span-1 md:col-start-2 md:col-span-1 md:justify-self-center w-full max-w-full flex items-center gap-2 rounded-[15px] border border-charcoal/20 px-4 py-1.5">
                 <i class="fa-solid fa-magnifying-glass text-charcoal/50"></i>
-                <input type="search" id="search-input" name="search" placeholder="Search listings..." aria-label="Search listings">
+                <input type="search" id="search-input" name="search" placeholder="Search listings..." aria-label="Search listings" class="w-full flex-1 min-w-0 outline-none"> 
             </form>
         </div>
     `;

@@ -8,26 +8,35 @@ header();
 
 document.querySelector("#search-bar").innerHTML = searchBar();
 
+function displayListings(listings) {
+  const listingsContainer = document.querySelector("#listings");
+
+  listingsContainer.innerHTML = "";
+
+  if (listings.length === 0) {
+    listingsContainer.innerHTML = "<p>No listings found.</p>";
+    return;
+  }
+
+  listings.forEach((listing) => {
+    listingsContainer.innerHTML += listingCard(listing);
+  });
+}
+
+let listings = [];
+
 async function renderListings() {
   const listingsContainer = document.querySelector("#listings");
+
   listingsContainer.className =
     "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 px-6 py-8";
 
   listingsContainer.innerHTML = "<p>Loading listings...</p>";
 
   try {
-    const listings = await getListings();
+    listings = await getListings();
 
-    listingsContainer.innerHTML = "";
-
-    if (listings.length === 0) {
-      listingsContainer.innerHTML = "<p>No active listings found.</p>";
-      return;
-    }
-
-    listings.forEach((listing) => {
-      listingsContainer.innerHTML += listingCard(listing);
-    });
+    displayListings(listings);
   } catch (error) {
     listingsContainer.innerHTML =
       "<p>Unable to load listings. Please try again.</p>";
@@ -36,3 +45,15 @@ async function renderListings() {
 }
 
 renderListings();
+
+const searchInput = document.querySelector("#search-input");
+
+searchInput.addEventListener("input", () => {
+  const searchTerm = searchInput.value.toLowerCase();
+
+  const filteredListings = listings.filter((listing) => {
+    return listing.title.toLowerCase().includes(searchTerm);
+  });
+
+  displayListings(filteredListings);
+});
