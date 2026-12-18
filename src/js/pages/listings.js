@@ -19,9 +19,26 @@ export async function getListing(id) {
 }
 
 export async function createListing(listingData) {
-  const response = await apiClient("/auction/listings", {
+  const response = await apiClient(LISTINGS_ENDPOINT, {
     method: "POST",
     body: JSON.stringify(listingData),
+  });
+
+  return response.data;
+}
+
+export async function updateListing(id, listingData) {
+  const response = await apiClient(`${LISTINGS_ENDPOINT}/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(listingData),
+  });
+
+  return response.data;
+}
+
+export async function deleteListing(id) {
+  const response = await apiClient(`${LISTINGS_ENDPOINT}/${id}`, {
+    method: "DELETE",
   });
 
   return response.data;

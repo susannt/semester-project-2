@@ -1,9 +1,11 @@
 import "../../style.css";
 import { header } from "../components/header.js";
 import { searchBar } from "../components/searchBar.js";
-import { getListing } from "./listings.js";
+import { getListing, deleteListing } from "./listings.js";
 
 header();
+
+const profile = JSON.parse(localStorage.getItem("profile"));
 
 document.querySelector("#search-bar").innerHTML = searchBar();
 
@@ -17,6 +19,7 @@ listingDetails.innerHTML = "<p>Loading listing...</p>";
 getListing(id).then((listing) => {
   const lastBid = listing.bids[listing.bids.length - 1];
   const currentBid = lastBid ? lastBid.amount : 0;
+  const isOwner = profile && profile.name === listing.seller.name;
 
   listingDetails.innerHTML = `
     <!-- Main layout -->    
@@ -55,9 +58,31 @@ getListing(id).then((listing) => {
                 </div>
                 <p class="font-body text-sm text-charcoal/60 mt-6">Category: ${listing.tags.join(", ")}</p>
                 <p class="font-body text-base text-charcoal/80 leading-relaxed mt-8">${listing.description}</p>
-                <button class="bg-olive text-ivory font-body rounded-lg px-10 py-2 mt-6 hover:bg-olive/80 shadow-md cursor-pointer">
-                    Place bid
-                </button>
+                ${
+                  isOwner
+                    ? `
+                    <div class="flex gap-3 mt-6">
+                        <a
+                        href="/src/pages/edit-listing.html?id=${id}"
+                        class="bg-olive text-ivory font-body rounded-lg px-8 py-2 hover:bg-olive/80 shadow-md"
+                        >
+                        Edit
+                        </a>
+
+                        <button
+                        id="delete-listing"
+                        class="bg-taupe text-charcoal font-body rounded-lg px-8 py-2 hover:bg-charcoal/80 shadow-md cursor-pointer"
+                        >
+                        Delete
+                        </button>
+                    </div>
+                    `
+                    : `
+                    <button class="bg-olive text-ivory font-body rounded-lg px-10 py-2 mt-6 hover:bg-olive/80 shadow-md cursor-pointer">
+                        Place bid
+                    </button>
+                    `
+                }
             </div>
 
         <!-- Bid history -->
@@ -82,4 +107,24 @@ getListing(id).then((listing) => {
             </div>
         </div>
     `;
+
+  if (isOwner) {
+    const deleteButton = document.querySelector("#delete-listing");
+
+    deleteButton.addEventListener("click", async () => {
+      const confirmDelete = confirm(
+        "Are you sure you want to delete this listing?",
+      );
+
+      if (confirmDelete) {
+        try {
+          await deleteListing(id);
+          window.location.href = "/index.html";
+        } catch (error) {
+          alert("Unable to delete listing. Please try again.");
+          console.error(error);
+        }
+      }
+    });
+  }
 });
