@@ -18,7 +18,8 @@ export function listingCard(listing) {
   const timeLeft = endTime - now;
   const hoursLeft = Math.floor(timeLeft / (1000 * 60 * 60));
   const daysLeft = Math.floor(hoursLeft / 24);
-  const lastBid = listing.bids[listing.bids.length - 1];
+  const bids = listing.bids || [];
+  const lastBid = bids[bids.length - 1];
 
   let currentBid = 0;
 

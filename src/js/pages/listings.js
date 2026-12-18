@@ -43,3 +43,9 @@ export async function deleteListing(id) {
 
   return response.data;
 }
+
+export async function getMyListings(name) {
+  const response = await apiClient(`/auction/profiles/${name}/listings`);
+
+  return response.data;
+}

@@ -8,11 +8,6 @@ const accessToken = localStorage.getItem("accessToken");
 
 const profile = JSON.parse(localStorage.getItem("profile"));
 
-if (listing.seller.name !== profile.name) {
-  alert("You are not authorized to edit this listing.");
-  window.location.href = "/index.html";
-}
-
 if (!accessToken) {
   window.location.href = "/src/pages/login.html";
 }
@@ -21,6 +16,11 @@ const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
 
 const listing = await getListing(id);
+
+if (listing.seller.name !== profile.name) {
+  alert("You are not authorized to edit this listing.");
+  window.location.href = "/index.html";
+}
 
 const editListing = document.querySelector("#edit-listing");
 
