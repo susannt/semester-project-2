@@ -37,6 +37,7 @@ export async function apiClient(endpoint, options = {}) {
   const result = text ? JSON.parse(text) : {};
 
   if (!response.ok) {
+    console.error(result);
     throw new Error("An error occurred while processing your request.");
   }
 

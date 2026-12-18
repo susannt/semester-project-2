@@ -17,3 +17,12 @@ export async function getListing(id) {
 
   return response.data;
 }
+
+export async function createListing(listingData) {
+  const response = await apiClient("/auction/listings", {
+    method: "POST",
+    body: JSON.stringify(listingData),
+  });
+
+  return response.data;
+}
