@@ -15,7 +15,7 @@ export function header() {
 
   if (isLoggedIn) {
     navigation = `
-                <a href="/src/pages/create-listing.html" class="inline-flex px-5 py-2.5 bg-olive items-center text-lg rounded-xl font-body text-ivory hover:bg-olive/50 shadow-md">
+                <a href="/src/pages/create-listing.html" class="inline-flex px-5 py-2.5 bg-olive items-center text-lg rounded-xl font-body text-ivory hover:bg-olive/60 shadow-md">
                     + Create Listing
                 </a>
                 <span id="credits-desktop" class="text-lg font-body text-charcoal/90">
@@ -33,12 +33,15 @@ export function header() {
   } else {
     navigation = `
                 <a href="/src/pages/login.html" class="text-lg font-body text-charcoal hover:text-olive">Log in</a>
-                <a href="/src/pages/register.html" class="text-lg font-body text-charcoal hover:text-olive">Register</a>
+                <a href="/src/pages/register.html" class="text-lg font-body text-charcoal hover:text-charcoal/60">Register</a>
             `;
   }
 
   if (isLoggedIn) {
     mobileNavigation = `
+                <a href="/" aria-label="Lotique homepage">
+                    <img src="/src/assets/Lotique_logo_favicon.png" alt="Lotique logo small">
+                </a>
                 <a href="/src/pages/create-listing.html" aria-label="Create listing" class="text-lg font-body text-charcoal hover:text-olive cursor-pointer">
                         <i class="fa-solid fa-plus"></i>
                 </a>

@@ -72,7 +72,7 @@ getListing(id).then((listing) => {
 
                             <button
                                 id="delete-listing"
-                                class="bg-taupe text-charcoal font-body rounded-lg px-8 py-2 hover:bg-charcoal/80 shadow-md cursor-pointer"
+                                class="bg-taupe text-charcoal font-body rounded-lg px-8 py-2 hover:bg-taupe/60 shadow-md cursor-pointer"
                             >
                                 Delete
                             </button>
@@ -98,7 +98,7 @@ getListing(id).then((listing) => {
 
                             <button
                                 type="submit"
-                                class="bg-olive text-ivory font-body rounded-lg px-10 py-2 hover:bg-olive/80 shadow-md cursor-pointer"
+                                class="bg-olive text-ivory font-body rounded-lg px-10 py-2 hover:bg-olive/60 shadow-md cursor-pointer"
                             >
                                 Place bid
                             </button>

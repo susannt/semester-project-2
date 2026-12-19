@@ -100,12 +100,21 @@ editListing.innerHTML = `
         />
       </div>
 
-      <button
-        type="submit"
-        class="bg-olive text-ivory font-body hover:bg-olive/80 mx-auto mt-8 block w-full max-w-[200px] cursor-pointer rounded-lg py-2 shadow-sm"
-      >
-        Save Changes
-      </button>
+      <div class="flex justify-center gap-3 pt-3">
+        <a
+            href="/index.html"
+            class="bg-ivory text-charcoal font-body hover:bg-olive/60 px-6 py-2 rounded-lg shadow-sm"
+        >
+            Cancel
+        </a>
+
+        <button
+            type="submit"
+            class="bg-olive text-ivory font-body hover:bg-olive/60 px-6 py-2 rounded-lg shadow-sm cursor-pointer"
+        >
+            Save Changes
+        </button>
+        </div>
     </form>
   </section>
 `;

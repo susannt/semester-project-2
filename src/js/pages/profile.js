@@ -11,6 +11,12 @@ document.querySelector("#search-bar").innerHTML = searchBar();
 
 const profile = JSON.parse(localStorage.getItem("profile"));
 
+const accessToken = localStorage.getItem("accessToken");
+
+if (!accessToken) {
+  window.location.href = "/src/pages/login.html";
+}
+
 const response = await apiClient(`/auction/profiles/${profile.name}`);
 const userProfile = response.data;
 const listings = await getMyListings(profile.name);
@@ -32,7 +38,7 @@ profileSection.innerHTML = `
 
       <a
         href="/src/pages/edit-profile.html"
-        class="absolute top-4 right-4 bg-ivory text-charcoal font-body text-sm px-4 py-2 rounded-lg shadow-md hover:bg-taupe/90"
+        class="absolute top-4 right-4 bg-ivory text-charcoal font-body text-sm px-4 py-2 rounded-lg shadow-md hover:bg-ivory/60"
       >
         Edit Profile
       </a>

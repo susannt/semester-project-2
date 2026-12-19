@@ -38,7 +38,7 @@ export function listingCard(listing) {
                     <p class="px-4"><i class="fa-regular fa-clock"></i> ${daysLeft}d ${hoursLeft % 24}h</p>
                 </div>
                 <div class="flex justify-center mt-8">
-                    <span class="bg-olive text-ivory rounded-lg px-8 py-1.5 shadow-sm hover:bg-olive/50">
+                    <span class="bg-olive text-ivory rounded-lg px-8 py-1.5 shadow-sm hover:bg-olive/60">
                         View
                     </span>
                 </div>
