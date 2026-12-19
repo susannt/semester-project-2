@@ -1,4 +1,5 @@
 import { logoutUser } from "../../api/auth.js";
+import { apiClient } from "../../api/apiClient.js";
 
 function handleLogout() {
   logoutUser();
@@ -8,6 +9,7 @@ function handleLogout() {
 export function header() {
   const accessToken = localStorage.getItem("accessToken");
   const isLoggedIn = accessToken !== null;
+  const profile = JSON.parse(localStorage.getItem("profile"));
   let navigation;
   let mobileNavigation;
 
@@ -16,8 +18,8 @@ export function header() {
                 <a href="/src/pages/create-listing.html" class="inline-flex px-5 py-2.5 bg-olive items-center text-lg rounded-xl font-body text-ivory hover:bg-olive/50 shadow-md">
                     + Create Listing
                 </a>
-                <span class="text-lg font-body text-charcoal/90">        
-                    Credits $ 
+                <span id="credits-desktop" class="text-lg font-body text-charcoal/90">
+                    Credits $...
                 </span>
                 <div class="flex items-center gap-5 text-xl">
                     <a href="/src/pages/profile.html" aria-label="My profile" class="text-xl font-body text-charcoal/90 hover:text-olive">
@@ -40,8 +42,8 @@ export function header() {
                 <a href="/src/pages/create-listing.html" aria-label="Create listing" class="text-lg font-body text-charcoal hover:text-olive cursor-pointer">
                         <i class="fa-solid fa-plus"></i>
                 </a>
-                <span class="text-sm font-body text-charcoal/90">
-                    Credits $
+                <span id="credits-mobile" class="text-sm font-body text-charcoal/90">
+                    Credits $...
                 </span>
                 <div class="flex items-center gap-5">
                     <a href="/src/pages/profile.html" aria-label="My profile" class="text-lg font-body text-charcoal/90 hover:text-olive">
@@ -85,4 +87,20 @@ export function header() {
   document
     .querySelector("#logout-mobile")
     ?.addEventListener("click", handleLogout);
+
+  if (isLoggedIn && profile) {
+    apiClient(`/auction/profiles/${profile.name}`)
+      .then((response) => {
+        const credits = response.data.credits;
+
+        document.querySelector("#credits-desktop").textContent =
+          `Credits $${credits}`;
+
+        document.querySelector("#credits-mobile").textContent =
+          `Credits $${credits}`;
+      })
+      .catch((error) => {
+        console.error("Unable to show credit balance:", error);
+      });
+  }
 }
