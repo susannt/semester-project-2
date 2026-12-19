@@ -49,3 +49,12 @@ export async function getMyListings(name) {
 
   return response.data;
 }
+
+export async function placeBid(id, amount) {
+  const response = await apiClient(`/auction/listings/${id}/bids`, {
+    method: "POST",
+    body: JSON.stringify({ amount }),
+  });
+
+  return response.data;
+}

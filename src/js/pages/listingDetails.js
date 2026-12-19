@@ -1,7 +1,7 @@
 import "../../style.css";
 import { header } from "../components/header.js";
 import { searchBar } from "../components/searchBar.js";
-import { getListing, deleteListing } from "./listings.js";
+import { getListing, deleteListing, placeBid } from "./listings.js";
 
 header();
 
@@ -20,6 +20,7 @@ getListing(id).then((listing) => {
   const lastBid = listing.bids[listing.bids.length - 1];
   const currentBid = lastBid ? lastBid.amount : 0;
   const isOwner = profile && profile.name === listing.seller.name;
+  const isLoggedIn = Boolean(localStorage.getItem("accessToken"));
 
   listingDetails.innerHTML = `
     <!-- Main layout -->    
@@ -61,26 +62,55 @@ getListing(id).then((listing) => {
                 ${
                   isOwner
                     ? `
-                    <div class="flex gap-3 mt-6">
-                        <a
-                        href="/src/pages/edit-listing.html?id=${id}"
-                        class="bg-olive text-ivory font-body rounded-lg px-8 py-2 hover:bg-olive/80 shadow-md"
-                        >
-                        Edit
-                        </a>
+                        <div class="flex gap-3 mt-6">
+                            <a
+                                href="/src/pages/edit-listing.html?id=${id}"
+                                class="bg-olive text-ivory font-body rounded-lg px-8 py-2 hover:bg-olive/80 shadow-md"
+                            >
+                                Edit
+                            </a>
 
-                        <button
-                        id="delete-listing"
-                        class="bg-taupe text-charcoal font-body rounded-lg px-8 py-2 hover:bg-charcoal/80 shadow-md cursor-pointer"
-                        >
-                        Delete
-                        </button>
-                    </div>
+                            <button
+                                id="delete-listing"
+                                class="bg-taupe text-charcoal font-body rounded-lg px-8 py-2 hover:bg-charcoal/80 shadow-md cursor-pointer"
+                            >
+                                Delete
+                            </button>
+                        </div>
                     `
-                    : `
-                    <button class="bg-olive text-ivory font-body rounded-lg px-10 py-2 mt-6 hover:bg-olive/80 shadow-md cursor-pointer">
-                        Place bid
-                    </button>
+                    : isLoggedIn
+                      ? `
+                        <form id="bid-form" class="mt-6 flex flex-col gap-3">
+                            <label for="bid-amount" class="font-body text-sm text-charcoal">
+                                Your bid ($)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="bid-amount"
+                                name="amount"
+                                min="${currentBid + 1}"
+                                step="1"
+                                placeholder="Enter your bid"
+                                required
+                                class="border border-olive/50 rounded-lg px-4 py-2 font-body"
+                            />
+
+                            <button
+                                type="submit"
+                                class="bg-olive text-ivory font-body rounded-lg px-10 py-2 hover:bg-olive/80 shadow-md cursor-pointer"
+                            >
+                                Place bid
+                            </button>
+
+                            <p id="bid-message" class="font-body text-sm"></p>
+                        </form>
+                    `
+                      : `
+                        <p class="font-body text-sm text-charcoal/60 mt-6">
+                            Please log in to place a bid.
+                            <a href="/src/pages/login.html" class="underline">Log in</a>
+                        </p>
                     `
                 }
             </div>
@@ -107,6 +137,30 @@ getListing(id).then((listing) => {
             </div>
         </div>
     `;
+
+  const bidForm = document.querySelector("#bid-form");
+
+  if (bidForm) {
+    bidForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const amount = Number(document.querySelector("#bid-amount").value);
+
+      if (amount <= currentBid) {
+        alert("Your bid must be higher than the current bid.");
+        return;
+      }
+
+      try {
+        await placeBid(id, amount);
+        alert("Your bid was placed successfully!");
+        window.location.reload();
+      } catch (error) {
+        alert("Unable to place bid. Please try again.");
+        console.error(error);
+      }
+    });
+  }
 
   if (isOwner) {
     const deleteButton = document.querySelector("#delete-listing");
