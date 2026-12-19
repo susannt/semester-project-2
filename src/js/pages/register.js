@@ -2,6 +2,8 @@ import "../../style.css";
 import { header } from "../components/header.js";
 import { registerUser, loginUser } from "../../api/auth.js";
 
+const baseUrl = import.meta.env.BASE_URL;
+
 header();
 
 const registerForm = document.querySelector("#register");
@@ -16,7 +18,7 @@ registerForm.addEventListener("submit", async (event) => {
   try {
     await registerUser(name, email, password);
     await loginUser(email, password);
-    window.location.href = "/index.html";
+    window.location.href = `${baseUrl}index.html`;
   } catch {
     alert("Registration failed.");
   }

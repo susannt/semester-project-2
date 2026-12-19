@@ -2,12 +2,14 @@ import "../../style.css";
 import { header } from "../components/header.js";
 import { createListing } from "./listings.js";
 
+const baseUrl = import.meta.env.BASE_URL;
+
 header();
 
 const accessToken = localStorage.getItem("accessToken");
 
 if (!accessToken) {
-  window.location.href = "/src/pages/login.html";
+  window.location.href = `${baseUrl}src/pages/login.html`;
 }
 
 const form = document.querySelector("#create-listing-form");
@@ -36,7 +38,7 @@ form.addEventListener("submit", async (event) => {
   try {
     const listing = await createListing(listingData);
 
-    window.location.href = `/src/pages/listing-details.html?id=${listing.id}`;
+    window.location.href = `${baseUrl}src/pages/listing-details.html?id=${listing.id}`;
   } catch (error) {
     alert("Unable to create listing. Please try again.");
     console.error(error);

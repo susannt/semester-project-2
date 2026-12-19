@@ -3,6 +3,8 @@ import { header } from "../components/header.js";
 import { searchBar } from "../components/searchBar.js";
 import { getListing, deleteListing, placeBid } from "./listings.js";
 
+const baseUrl = import.meta.env.BASE_URL;
+
 header();
 
 const profile = JSON.parse(localStorage.getItem("profile"));
@@ -64,7 +66,7 @@ getListing(id).then((listing) => {
                     ? `
                         <div class="flex gap-3 mt-6">
                             <a
-                                href="/src/pages/edit-listing.html?id=${id}"
+                                href="${baseUrl}src/pages/edit-listing.html?id=${id}"
                                 class="bg-olive text-ivory font-body rounded-lg px-8 py-2 hover:bg-olive/80 shadow-md"
                             >
                                 Edit
@@ -109,7 +111,7 @@ getListing(id).then((listing) => {
                       : `
                         <p class="font-body text-sm text-charcoal/60 mt-6">
                             Please log in to place a bid.
-                            <a href="/src/pages/login.html" class="underline">Log in</a>
+                            <a href="${baseUrl}src/pages/login.html" class="underline">Log in</a>
                         </p>
                     `
                 }
@@ -173,7 +175,7 @@ getListing(id).then((listing) => {
       if (confirmDelete) {
         try {
           await deleteListing(id);
-          window.location.href = "/index.html";
+          window.location.href = `${baseUrl}index.html`;
         } catch (error) {
           alert("Unable to delete listing. Please try again.");
           console.error(error);

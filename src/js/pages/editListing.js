@@ -2,6 +2,8 @@ import "../../style.css";
 import { header } from "../components/header.js";
 import { getListing, updateListing } from "./listings.js";
 
+const baseUrl = import.meta.env.BASE_URL;
+
 header();
 
 const accessToken = localStorage.getItem("accessToken");
@@ -9,7 +11,7 @@ const accessToken = localStorage.getItem("accessToken");
 const profile = JSON.parse(localStorage.getItem("profile"));
 
 if (!accessToken) {
-  window.location.href = "/src/pages/login.html";
+  window.location.href = `${baseUrl}src/pages/login.html`;
 }
 
 const params = new URLSearchParams(window.location.search);
@@ -19,7 +21,7 @@ const listing = await getListing(id);
 
 if (listing.seller.name !== profile.name) {
   alert("You are not authorized to edit this listing.");
-  window.location.href = "/index.html";
+  window.location.href = `${baseUrl}index.html`;
 }
 
 const editListing = document.querySelector("#edit-listing");
@@ -102,7 +104,7 @@ editListing.innerHTML = `
 
       <div class="flex justify-center gap-3 pt-3">
         <a
-            href="/index.html"
+            href="${baseUrl}index.html"
             class="bg-ivory text-charcoal font-body hover:bg-olive/60 px-6 py-2 rounded-lg shadow-sm"
         >
             Cancel
@@ -147,9 +149,10 @@ form.addEventListener("submit", async (event) => {
   try {
     await updateListing(id, listingData);
 
-    window.location.href = `/src/pages/listing-details.html?id=${id}`;
+    window.location.href = `${baseUrl}src/pages/listing-details.html?id=${id}`;
   } catch (error) {
     alert("Unable to update listing. Please try again.");
+
     console.error(error);
   }
 });

@@ -1,3 +1,5 @@
+const baseUrl = import.meta.env.BASE_URL;
+
 export function listingCard(listing) {
   let imageHTML;
 
@@ -29,7 +31,7 @@ export function listingCard(listing) {
 
   return `
         <article class="bg-ivory rounded-lg overflow-hidden shadow-sm hover:shadow-md pb-6">
-            <a href="/src/pages/listing-details.html?id=${listing.id}">
+            <a href="${baseUrl}src/pages/listing-details.html?id=${listing.id}">
                 ${imageHTML}
                 <h2 class="font-heading text-2xl text-charcoal px-4 pt-3">${listing.title}</h2>
                 <p class="font-body text-lg text-charcoal px-4 pt-3">$${currentBid}</p>

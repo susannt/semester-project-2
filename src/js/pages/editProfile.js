@@ -2,12 +2,14 @@ import "../../style.css";
 import { header } from "../components/header.js";
 import { apiClient } from "../../api/apiClient.js";
 
+const baseUrl = import.meta.env.BASE_URL;
+
 header();
 
 const accessToken = localStorage.getItem("accessToken");
 
 if (!accessToken) {
-  window.location.href = "/src/pages/login.html";
+  window.location.href = `${baseUrl}src/pages/login.html`;
 }
 
 const profile = JSON.parse(localStorage.getItem("profile"));
@@ -102,7 +104,7 @@ editProfile.innerHTML = `
 
         <div class="flex justify-center gap-3 pt-3">
           <a
-            href="/src/pages/profile.html"
+            href="${baseUrl}src/pages/profile.html"
             class="bg-ivory text-charcoal font-body hover:bg-ivory/60 px-6 py-2 rounded-lg shadow-sm w-[140px] text-center"
           >
             Cancel
@@ -148,7 +150,7 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(profileData),
     });
 
-    window.location.href = "/src/pages/profile.html";
+    window.location.href = `${baseUrl}src/pages/profile.html`;
   } catch (error) {
     alert("Unable to update profile. Please try again.");
     console.error(error);
