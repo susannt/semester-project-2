@@ -1,6 +1,5 @@
 import "../../style.css";
 import { header } from "../components/header.js";
-import { searchBar } from "../components/searchBar.js";
 import { getListing, deleteListing, placeBid } from "./listings.js";
 
 const baseUrl = import.meta.env.BASE_URL;
@@ -8,8 +7,6 @@ const baseUrl = import.meta.env.BASE_URL;
 header();
 
 const profile = JSON.parse(localStorage.getItem("profile"));
-
-document.querySelector("#search-bar").innerHTML = searchBar();
 
 const queryString = document.location.search;
 const params = new URLSearchParams(queryString);

@@ -1,6 +1,5 @@
 import "../../style.css";
 import { header } from "../components/header.js";
-import { searchBar } from "../components/searchBar.js";
 import { apiClient } from "../../api/apiClient.js";
 import { getMyListings } from "./listings.js";
 import { listingCard } from "../components/listingCard.js";
@@ -8,8 +7,6 @@ import { listingCard } from "../components/listingCard.js";
 const baseUrl = import.meta.env.BASE_URL;
 
 header();
-
-document.querySelector("#search-bar").innerHTML = searchBar();
 
 const profile = JSON.parse(localStorage.getItem("profile"));
 
