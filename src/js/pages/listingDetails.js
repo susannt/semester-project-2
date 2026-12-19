@@ -20,6 +20,7 @@ getListing(id).then((listing) => {
   const currentBid = lastBid ? lastBid.amount : 0;
   const isOwner = profile && profile.name === listing.seller.name;
   const isLoggedIn = Boolean(localStorage.getItem("accessToken"));
+  const media = listing.media || [];
 
   listingDetails.innerHTML = `
     <!-- Main layout -->    
@@ -28,10 +29,16 @@ getListing(id).then((listing) => {
 
         <!-- Listing images -->
             <div>
-                <img src="${listing.media[0].url}" alt="${listing.media[0].alt}" id="main-image" class="w-full h-96 object-cover rounded-lg">
+                ${
+                  media.length > 0
+                    ? `<img src="${media[0].url}" alt="${media[0].alt}" id="main-image" class="w-full h-96 object-cover rounded-lg">`
+                    : `<div class="w-full h-96 bg-olive/50 flex items-center justify-center rounded-lg">
+                            <i class="fa-regular fa-image text-5xl text-olive"></i>
+                        </div>`
+                }
 
                 <div class="grid grid-cols-3 gap-2 mt-3">
-                    ${listing.media
+                    ${media
                       .map(
                         (image) => `
                         <img
