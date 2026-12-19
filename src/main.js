@@ -36,6 +36,16 @@ async function renderListings() {
   try {
     listings = await getListings();
 
+    const tagFilter = document.querySelector("#tag-filter");
+
+    const tags = [
+      ...new Set(listings.flatMap((listing) => listing.tags || [])),
+    ];
+
+    tags.forEach((tag) => {
+      tagFilter.innerHTML += `<option value="${tag}">${tag}</option>`;
+    });
+
     displayListings(listings);
   } catch (error) {
     listingsContainer.innerHTML =
@@ -48,12 +58,21 @@ renderListings();
 
 const searchInput = document.querySelector("#search-input");
 
-searchInput.addEventListener("input", () => {
+const tagFilter = document.querySelector("#tag-filter");
+
+function filterListings() {
   const searchTerm = searchInput.value.toLowerCase();
+  const selectedTag = tagFilter.value;
 
   const filteredListings = listings.filter((listing) => {
-    return listing.title.toLowerCase().includes(searchTerm);
+    const matchesSearch = listing.title.toLowerCase().includes(searchTerm);
+    const matchesTag = !selectedTag || listing.tags?.includes(selectedTag);
+
+    return matchesSearch && matchesTag;
   });
 
   displayListings(filteredListings);
-});
+}
+
+searchInput.addEventListener("input", filterListings);
+tagFilter.addEventListener("change", filterListings);

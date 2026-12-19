@@ -8,6 +8,9 @@ export function searchBar() {
                 <i class="fa-solid fa-magnifying-glass text-charcoal/50"></i>
                 <input type="search" id="search-input" name="search" placeholder="Search listings..." aria-label="Search listings" class="w-full flex-1 min-w-0 outline-none"> 
             </form>
+            <select id="tag-filter">
+                <option value="">All categories</option>
+            </select>
         </div>
     `;
 }
