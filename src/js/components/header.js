@@ -1,3 +1,5 @@
+import logoFavicon from "../../assets/Lotique_logo_favicon.png";
+import logoFull from "../../assets/Lotique_logo_full.png";
 import { logoutUser } from "../../api/auth.js";
 import { apiClient } from "../../api/apiClient.js";
 
@@ -42,7 +44,7 @@ export function header() {
   if (isLoggedIn) {
     mobileNavigation = `
                 <a href="${baseUrl}" aria-label="Lotique homepage">
-                    <img src="${baseUrl}src/assets/Lotique_logo_favicon.png" alt="Lotique logo small">
+                    <img src="${logoFavicon}" alt="Lotique logo small">
                 </a>
                 <a href="${baseUrl}src/pages/create-listing.html" aria-label="Create listing" class="text-lg font-body text-charcoal hover:text-olive cursor-pointer">
                         <i class="fa-solid fa-plus"></i>
@@ -70,7 +72,7 @@ export function header() {
         <!--Desktop header -->
         <div class="hidden md:flex items-center justify-between bg-taupe px-8 py-4">
             <a href="${baseUrl}" aria-label="Lotique homepage">
-                <img src="${baseUrl}src/assets/Lotique_logo_full.png" alt="Lotique logo" class="w-46">
+                <img src="${logoFull}" alt="Lotique logo" class="w-46">
             </a>
             
             <nav aria-label="Main navigation" class="flex items-center gap-12 pr-8">
