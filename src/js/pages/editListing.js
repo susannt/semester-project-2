@@ -112,7 +112,7 @@ editListing.innerHTML = `
 
         <button
             type="submit"
-            class="bg-olive text-ivory font-body hover:bg-olive/60 px-6 py-2 rounded-lg shadow-sm cursor-pointer"
+            class="bg-olive text-ivory font-body hover:bg-ivory/60 px-6 py-2 rounded-lg shadow-sm cursor-pointer"
         >
             Save Changes
         </button>
